@@ -22,3 +22,33 @@ def load_data(filepath):
 def get_review_count(reviews):
     """Returns the total number of reviews."""
     return len(reviews)
+def get_reviews_by_park(reviews, park_name):
+    """Returns a list of all reviews for a specific park."""
+    park_reviews = []
+    for review in reviews:
+        if review['Branch'].lower() == park_name.lower():
+            park_reviews.append(review)
+    return park_reviews
+
+def count_reviews_by_country(reviews, park_name, country_name):
+    """Counts reviews for a specific park from a specific country."""
+    count = 0
+    for review in reviews:
+        if review['Branch'].lower() == park_name.lower() and review['Reviewer_Location'].lower() == country_name.lower():
+            count += 1
+    return count
+
+def get_average_rating_by_year(reviews, park_name, year):
+    """Calculates the average rating for a park in a specific year."""
+    total_rating = 0
+    count = 0
+    for review in reviews:
+        # The Year_Month column usually looks like '2018-01' or '2018-1', so we check if it starts with the year
+        if review['Branch'].lower() == park_name.lower() and review['Year_Month'].startswith(str(year)):
+            total_rating += int(review['Rating'])
+            count += 1
+            
+    if count == 0:
+        return 0.0 # Prevent division by zero if no reviews found
+        
+    return total_rating / count

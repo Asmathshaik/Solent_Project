@@ -31,3 +31,37 @@ def display_main_menu():
 def display_review_count(count):
     """Displays the total number of reviews loaded."""
     print(f"\nSuccessfully loaded {count} reviews from the dataset.")
+
+def get_park_choice():
+    """Asks the user for a park name."""
+    print("\nAvailable Parks: Disneyland California, Disneyland Paris, Disneyland Hong Kong")
+    return input("Enter the park name: ").strip()
+
+def display_reviews(reviews):
+    """Displays a list of reviews."""
+    if not reviews:
+        print("\nNo reviews found.")
+        return
+    
+    print(f"\nFound {len(reviews)} reviews:")
+    for r in reviews:
+        print(f"- ID: {r['Review_ID']} | Rating: {r['Rating']} | Date: {r['Year_Month']} | Location: {r['Reviewer_Location']}")
+
+def get_country_choice():
+    """Asks the user for a country name."""
+    return input("Enter the country name: ").strip()
+
+def display_count_result(count, park, country):
+    """Displays the count of reviews."""
+    print(f"\nThere are {count} reviews for {park} from {country}.")
+
+def get_year_choice():
+    """Asks the user for a year."""
+    return input("Enter the year (e.g., 2018): ").strip()
+
+def display_average_rating(rating, park, year):
+    """Displays the average rating."""
+    if rating == 0.0:
+        print(f"\nNo reviews found for {park} in {year}.")
+    else:
+        print(f"\nThe average rating for {park} in {year} is {rating:.2f}")

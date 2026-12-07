@@ -1,12 +1,3 @@
-"""
-This module is responsible for the overall program flow. It controls how the user interacts with the
-program and how the program behaves. It uses the other modules to interact with the user, carry out
-processing, and for visualising information.
-
-Note:   any user input/output should be done in the module 'tui'
-        any processing should be done in the module 'process'
-        any visualisation should be done in the module 'visual'
-"""
 import process
 import tui
 
@@ -19,7 +10,7 @@ def main():
     reviews = process.load_data(filepath)
     
     if not reviews:
-        return # Stop if the file wasn't loaded
+        return
         
     # 3. Display count
     count = process.get_review_count(reviews)
@@ -33,7 +24,20 @@ def main():
             print("Thank you for using the system. Goodbye!")
             break
         elif choice == '1':
-            print("Section B is not implemented yet.")
+            print("\n--- Section B: Review Analysis ---")
+            park = tui.get_park_choice()
+            
+            park_reviews = process.get_reviews_by_park(reviews, park)
+            tui.display_reviews(park_reviews)
+            
+            country = tui.get_country_choice()
+            count = process.count_reviews_by_country(reviews, park, country)
+            tui.display_count_result(count, park, country)
+            
+            year = tui.get_year_choice()
+            avg = process.get_average_rating_by_year(reviews, park, year)
+            tui.display_average_rating(avg, park, year)
+            
         elif choice == '2':
             print("Section C is not implemented yet.")
         elif choice == '3':
@@ -41,5 +45,3 @@ def main():
 
 if __name__ == "__main__":
     main()
-
-

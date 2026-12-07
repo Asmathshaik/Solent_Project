@@ -7,3 +7,27 @@ Any errors or invalid inputs should be handled appropriately.
 Please note that you do not need to read the data file or perform any other such processing in this module.
 """
 
+def display_title():
+    """Displays the main application title."""
+    print("\n" + "=" * 50)
+    print("   DISNEYLAND REVIEWS ANALYSIS SYSTEM")
+    print("=" * 50)
+
+def display_main_menu():
+    """Displays the main menu and returns the user's validated choice."""
+    print("\nMAIN MENU")
+    print("1. View Reviews for a Park (Section B)")
+    print("2. View Charts (Section C)")
+    print("3. Advanced Features (Section D)")
+    print("0. Exit")
+    
+    while True:
+        choice = input("\nPlease select an option (0-3): ")
+        if choice in ['0', '1', '2', '3']:
+            return choice
+        else:
+            print("Invalid input. Please enter a number between 0 and 3.")
+
+def display_review_count(count):
+    """Displays the total number of reviews loaded."""
+    print(f"\nSuccessfully loaded {count} reviews from the dataset.")

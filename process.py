@@ -105,7 +105,7 @@ def get_average_ratings_by_month(reviews, park_name):
     month_totals = [0] * 12
     month_counts = [0] * 12
     
-    # Make the park name match the CSV format
+    # Make the park name match the CSV format (e.g., "Disneyland Hong Kong" -> "Disneyland_HongKong")
     park_search = park_name.replace(" ", "_").lower()
     
     for review in reviews:
@@ -123,7 +123,7 @@ def get_average_ratings_by_month(reviews, park_name):
                 month_totals[month_index] += rating
                 month_counts[month_index] += 1
             except (IndexError, ValueError):
-                continue # Skip if the date format is weird
+                continue
                 
     averages = []
     for i in range(12):
@@ -132,4 +132,29 @@ def get_average_ratings_by_month(reviews, park_name):
         else:
             averages.append(0.0)
             
+    return averages
+
+def get_all_location_averages(reviews):
+    """Returns a dictionary of average ratings for every reviewer location."""
+    location_stats = {}
+    
+    for review in reviews:
+        location = review.get('Reviewer_Location', 'Unknown')
+        rating_str = review.get('Rating', '0')
+        
+        if not rating_str.isdigit():
+            continue
+            
+        rating = int(rating_str)
+        
+        if location not in location_stats:
+            location_stats[location] = {'total': 0, 'count': 0}
+            
+        location_stats[location]['total'] += rating
+        location_stats[location]['count'] += 1
+        
+    averages = {}
+    for location, stats in location_stats.items():
+        averages[location] = round(stats['total'] / stats['count'], 2)
+        
     return averages

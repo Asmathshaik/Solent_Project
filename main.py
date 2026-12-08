@@ -1,7 +1,7 @@
 import process
 import tui
 import visual
-
+import export
 def main():
     # 1. Display title
     tui.display_title()
@@ -59,7 +59,29 @@ def main():
                     visual.plot_average_ratings_by_month(monthly_data, park)
                     
         elif choice == '3':
-            print("Section D is not implemented yet.")
+            print("\n--- Section D: Advanced Features ---")
+            print("Calculating average ratings for all locations...")
+            
+            # 13. Get averages for all locations
+            location_averages = process.get_all_location_averages(reviews)
+            print(f"Found data for {len(location_averages)} different locations.")
+            
+            # 14. OOP Export Feature
+            exporter = export.DataExporter("location_averages")
+            
+            export_choice = tui.display_export_menu()
+            
+            if export_choice == '1':
+                msg = exporter.export_to_txt(location_averages)
+                tui.display_export_result(msg)
+            elif export_choice == '2':
+                msg = exporter.export_to_csv(location_averages)
+                tui.display_export_result(msg)
+            elif export_choice == '3':
+                msg = exporter.export_to_json(location_averages)
+                tui.display_export_result(msg)
+            elif export_choice == '0':
+                print("Export cancelled.")
 
 if __name__ == "__main__":
     main()

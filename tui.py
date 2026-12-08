@@ -93,3 +93,22 @@ def display_charts_menu():
         if choice in ['0', '1', '2', '3']:
             return choice
         print("Invalid input. Please try again.")
+
+
+def display_export_menu():
+    """Displays the export format menu."""
+    print("\n--- Export Options ---")
+    print("1. Export to TXT")
+    print("2. Export to CSV")
+    print("3. Export to JSON")
+    print("0. Cancel")
+    
+    while True:
+        choice = input("Select format (0-3): ")
+        if choice in ['0', '1', '2', '3']:
+            return choice
+        print("Invalid input.")
+
+def display_export_result(message):
+    """Displays the result of the export."""
+    print(f"\n{message}")

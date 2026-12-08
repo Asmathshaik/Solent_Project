@@ -52,3 +52,84 @@ def get_average_rating_by_year(reviews, park_name, year):
         return 0.0 # Prevent division by zero if no reviews found
         
     return total_rating / count
+
+def get_review_counts_per_park(reviews):
+    """Returns a dictionary with the total count of reviews for each park."""
+    counts = {}
+    for review in reviews:
+        park = review['Branch']
+        if park in counts:
+            counts[park] += 1
+        else:
+            counts[park] = 1
+    return counts
+
+def get_top_countries_by_rating(reviews, park_name):
+    """Returns a list of tuples (country, average_rating) for a park, sorted highest to lowest."""
+    country_stats = {}
+    
+    # Make the park name match the CSV format (e.g., "Disneyland Paris" -> "Disneyland_Paris")
+    park_search = park_name.replace(" ", "_").lower()
+    
+    for review in reviews:
+        branch = review.get('Branch', '').lower()
+        
+        # Check if the branch matches
+        if branch == park_search:
+            country = review.get('Reviewer_Location', '')
+            rating_str = review.get('Rating', '0')
+            
+            if not rating_str.isdigit():
+                continue
+                
+            rating = int(rating_str)
+            
+            if country not in country_stats:
+                country_stats[country] = {'total': 0, 'count': 0}
+            
+            country_stats[country]['total'] += rating
+            country_stats[country]['count'] += 1
+            
+    averages = []
+    for country, stats in country_stats.items():
+        if stats['count'] >= 2: # Minimum two reviews requirement
+            avg = stats['total'] / stats['count']
+            averages.append((country, avg))
+            
+    # Sort the list by average rating in descending order
+    averages.sort(key=lambda x: x[1], reverse=True)
+    return averages[:10] # Return only the top 10
+
+def get_average_ratings_by_month(reviews, park_name):
+    """Returns a list of 12 average ratings, one for each month."""
+    month_totals = [0] * 12
+    month_counts = [0] * 12
+    
+    # Make the park name match the CSV format
+    park_search = park_name.replace(" ", "_").lower()
+    
+    for review in reviews:
+        if review.get('Branch', '').lower() == park_search:
+            rating_str = review.get('Rating', '0')
+            if not rating_str.isdigit():
+                continue
+            
+            rating = int(rating_str)
+            year_month = review.get('Year_Month', '')
+            
+            try:
+                # The date looks like '2019-4'. We split by '-' and take the second part '4'
+                month_index = int(year_month.split('-')[1]) - 1 
+                month_totals[month_index] += rating
+                month_counts[month_index] += 1
+            except (IndexError, ValueError):
+                continue # Skip if the date format is weird
+                
+    averages = []
+    for i in range(12):
+        if month_counts[i] > 0:
+            averages.append(month_totals[i] / month_counts[i])
+        else:
+            averages.append(0.0)
+            
+    return averages

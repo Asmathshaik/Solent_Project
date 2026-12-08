@@ -33,9 +33,22 @@ def display_review_count(count):
     print(f"\nSuccessfully loaded {count} reviews from the dataset.")
 
 def get_park_choice():
-    """Asks the user for a park name."""
-    print("\nAvailable Parks: Disneyland California, Disneyland Paris, Disneyland Hong Kong")
-    return input("Enter the park name: ").strip()
+    """Asks the user to select a park from a numbered list."""
+    print("\nAvailable Parks:")
+    print("1. Disneyland California")
+    print("2. Disneyland Paris")
+    print("3. Disneyland Hong Kong")
+    
+    while True:
+        choice = input("Select a park (1-3): ")
+        if choice == '1':
+            return "Disneyland California"
+        elif choice == '2':
+            return "Disneyland Paris"
+        elif choice == '3':
+            return "Disneyland Hong Kong"
+        else:
+            print("Invalid input. Please enter 1, 2, or 3.")
 
 def display_reviews(reviews):
     """Displays a list of reviews."""
@@ -65,3 +78,18 @@ def display_average_rating(rating, park, year):
         print(f"\nNo reviews found for {park} in {year}.")
     else:
         print(f"\nThe average rating for {park} in {year} is {rating:.2f}")
+
+
+def display_charts_menu():
+    """Displays the Section C menu and returns a valid choice."""
+    print("\n--- Section C: Charts ---")
+    print("1. Pie Chart: Total Reviews per Park")
+    print("2. Bar Chart: Top 10 Countries by Average Rating")
+    print("3. Bar Chart: Average Rating by Month")
+    print("0. Back to Main Menu")
+    
+    while True:
+        choice = input("Select a chart (0-3): ")
+        if choice in ['0', '1', '2', '3']:
+            return choice
+        print("Invalid input. Please try again.")

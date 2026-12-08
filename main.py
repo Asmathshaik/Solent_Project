@@ -1,5 +1,6 @@
 import process
 import tui
+import visual
 
 def main():
     # 1. Display title
@@ -39,7 +40,24 @@ def main():
             tui.display_average_rating(avg, park, year)
             
         elif choice == '2':
-            print("Section C is not implemented yet.")
+            # Section C Charts Menu
+            while True:
+                chart_choice = tui.display_charts_menu()
+                
+                if chart_choice == '0':
+                    break
+                elif chart_choice == '1':
+                    counts = process.get_review_counts_per_park(reviews)
+                    visual.plot_reviews_per_park(counts)
+                elif chart_choice == '2':
+                    park = tui.get_park_choice()
+                    country_data = process.get_top_countries_by_rating(reviews, park)
+                    visual.plot_top_countries(country_data, park)
+                elif chart_choice == '3':
+                    park = tui.get_park_choice()
+                    monthly_data = process.get_average_ratings_by_month(reviews, park)
+                    visual.plot_average_ratings_by_month(monthly_data, park)
+                    
         elif choice == '3':
             print("Section D is not implemented yet.")
 
